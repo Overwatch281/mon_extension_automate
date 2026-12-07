@@ -10,26 +10,21 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = ["automata-lib==9.2.0"]
-
-[project.optional-dependencies]
-dev = ["pytest"]
-docs = ["reportlab", "matplotlib"]
-
-project.urls]
-Repository = "https://github.com/Overwatch281/mon_extension_automate"
-"Projet d'origine (automata-lib)" = "https://github.com/caleb531/automata"
-
 authors = [
     { name = "KOLIE NEMA VICTOR", email = "kolienemavictor012@gmail.com" }
 ]
-
 maintainers = [
     { name = "KOLIE NEMA VICTOR", email = "kolienemavictor012@gmail.com" }
 ]
 
-dependencies = ["automata-lib==9.2.0"]
+[project.optional-dependencies]
+dev = ["pytest"]
+docs = ["reportlab", "matplotlib"]
+notebook = ["jupyterlab"]
 
-
+[project.urls]
+Repository = "https://github.com/Overwatch281/mon_extension_automate"
+"Projet d'origine (automata-lib)" = "https://github.com/caleb531/automata"
 
 [tool.setuptools.packages.find]
 include = ["automata_extensions*"]
