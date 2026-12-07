@@ -12,23 +12,35 @@ arbres de dérivation) et quelques **objets algébriques** (automate résiduel,
 morphismes, monoïde syntaxique). **Aucun fichier d'automata-lib n'est modifié** :
 tout est ajouté par héritage et mixins.
 
+> **Projet d'origine.** Cette extension repose sur
+> [automata-lib](https://github.com/caleb531/automata), de **Caleb Evans** et de ses
+> contributeurs, distribuée sous licence MIT. Elle l'utilise comme dépendance
+> (version 9.2.0) sans la modifier. Voir [Licence et attribution](#licence-et-attribution).
+
 ## Sommaire
 
 1. [Installation](#installation)
 2. [Démarrage rapide](#démarrage-rapide)
 3. [Schémas](#schémas)
 4. [Ce qui est fourni](#ce-qui-est-fourni)
-5. [Conception](#conception)
-6. [Organisation du code](#organisation-du-code)
-7. [Tests](#tests)
-8. [Limites connues](#limites-connues)
-9. [Méthode de travail](#méthode-de-travail)
-10. [Références](#références)
+5. [Documentation](#documentation)
+6. [Conception](#conception)
+7. [Organisation du code](#organisation-du-code)
+8. [Tests](#tests)
+9. [Limites connues](#limites-connues)
+10. [Méthode de travail](#méthode-de-travail)
+11. [Licence et attribution](#licence-et-attribution)
+12. [Références](#références)
 
 ## Installation
 
-Prérequis : Python 3.10 ou plus, et [Graphviz](https://graphviz.org/) pour dessiner
-les automates (la description DOT est produite sans Graphviz, mais pas les images).
+Prérequis :
+
+| Élément | Version |
+|---|---|
+| Python | 3.10 ou plus (testé avec 3.10 et 3.12) |
+| [automata-lib](https://pypi.org/project/automata-lib/) | **9.2.0** (installée automatiquement) |
+| [Graphviz](https://graphviz.org/) | pour dessiner les automates (la description DOT est produite sans Graphviz, mais pas les images) |
 
 **Graphviz sous Windows** (PowerShell) :
 
@@ -43,11 +55,17 @@ sous Linux : `sudo apt install graphviz`.
 **Le projet**, à la racine du dépôt, dans un environnement virtuel :
 
 ```powershell
+git clone https://github.com/Overwatch281/mon_extension_automate.git
+cd mon_extension_automate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -e ".[dev]"
 ```
 
 Cela installe `automata-lib` 9.2.0, `pytest`, et le paquet en mode éditable
-(les modifications du code sont prises en compte sans réinstaller).
+(les modifications du code sont prises en compte sans réinstaller). Le fichier
+[`requirements.txt`](requirements.txt) liste les mêmes dépendances (`pip install -r requirements.txt`,
+puis `pip install -e .`).
 
 ```python
 from automata_extensions.fa import ExtendedDFA, ExtendedNFA   # automates
@@ -149,6 +167,26 @@ Chaque méthode a une docstring qui indique ses paramètres, son résultat, sa
 **complexité** et sa référence. Les algorithmes sont expliqués, avec leur
 complexité, dans [`docs/ALGORITHMES.md`](docs/ALGORITHMES.md).
 
+## Documentation
+
+- **[`docs/Documentation.pdf`](docs/Documentation.pdf)** : documentation de référence de
+  **toutes** les classes, fonctions et méthodes publiques (156 entrées). Chacune a sa
+  signature, sa description, sa complexité, un **exemple minimal complet** (à copier,
+  coller et exécuter) et le **résultat réel** de son exécution. Une annexe relie les
+  62 points du sujet aux méthodes.
+- [`docs/CORRESPONDANCE.md`](docs/CORRESPONDANCE.md) : la table des 62 points du sujet.
+- [`docs/ALGORITHMES.md`](docs/ALGORITHMES.md) : les algorithmes expliqués, avec leurs complexités.
+- [`exemples/demo.py`](exemples/demo.py) : exemples exécutables d'un cas d'usage courant.
+
+Le PDF est généré par [`docs/generer_documentation.py`](docs/generer_documentation.py), qui
+exécute chaque exemple de [`docs/exemples_api.py`](docs/exemples_api.py) : si une fonction
+publique n'a pas d'exemple, ou si un exemple échoue, le script s'arrête. Pour le régénérer :
+
+```powershell
+pip install -e ".[docs]"
+python docs/generer_documentation.py
+```
+
 ## Conception
 
 - **Héritage et mixins.** `ExtendedDFA` et `ExtendedNFA` héritent de `DFA`/`NFA` et
@@ -229,6 +267,13 @@ cahier des charges discuté d'abord, puis un algorithme à la fois, chacun accom
 ses tests, exécutés en local avant de continuer. Les bugs trouvés en route (par exemple
 l'état initial artificiel de `reverse()` qui empêchait la minimalité de l'algorithme de
 Brzozowski) ont été corrigés et gardés sous forme de tests.
+
+## Licence et attribution
+
+Ce projet est distribué sous **licence MIT** (fichier [`LICENSE`](LICENSE)). Il s'appuie sur
+la bibliothèque **automata-lib**, de Caleb Evans et de ses contributeurs, elle aussi sous licence
+MIT : <https://github.com/caleb531/automata>. Le fichier `LICENSE` conserve la mention de
+copyright d'origine.
 
 ## Références
 
