@@ -7,7 +7,17 @@ name = "automata-extensions"
 version = "0.1.0"
 description = "Extensions pédagogiques de la bibliothèque automata-lib : algorithmes sur les automates, expressions régulières et grammaires."
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.10"
+dependencies = ["automata-lib==9.2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+docs = ["reportlab", "matplotlib"]
+
+project.urls]
+Repository = "https://github.com/Overwatch281/mon_extension_automate"
+"Projet d'origine (automata-lib)" = "https://github.com/caleb531/automata"
 
 authors = [
     { name = "KOLIE NEMA VICTOR", email = "kolienemavictor012@gmail.com" }
@@ -19,8 +29,7 @@ maintainers = [
 
 dependencies = ["automata-lib==9.2.0"]
 
-[project.optional-dependencies]
-dev = ["pytest"]
+
 
 [tool.setuptools.packages.find]
 include = ["automata_extensions*"]
